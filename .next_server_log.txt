@@ -1,0 +1,17 @@
+
+> stock-mail-sender@0.1.0 dev
+> next dev
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.68:3000
+- Environments: .env
+
+✓ Starting...
+✓ Ready in 561ms
+ GET / 200 in 338ms (compile: 239ms, render: 99ms)
+ GET /apple-touch-icon-precomposed.png 404 in 66ms (compile: 40ms, render: 26ms)
+ GET /apple-touch-icon.png 404 in 25ms (compile: 6ms, render: 19ms)
+ GET /apple-touch-icon-precomposed.png 404 in 60ms (compile: 9ms, render: 52ms)
+ GET /apple-touch-icon.png 404 in 61ms (compile: 28ms, render: 32ms)
+ GET / 200 in 34ms (compile: 8ms, render: 26ms)
