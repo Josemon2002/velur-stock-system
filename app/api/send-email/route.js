@@ -11,8 +11,8 @@ export async function POST(request) {
     }
 
     if (!process.env.EMAIL_APP_PASSWORD) {
-      return NextResponse.json({ 
-        message: 'Configuration error: EMAIL_APP_PASSWORD is not set in the .env file. Please ask developer to verify instructions.' 
+      return NextResponse.json({
+        message: 'Configuration error: EMAIL_APP_PASSWORD is not set in the .env file. Please ask developer to verify instructions.'
       }, { status: 500 });
     }
 
@@ -25,12 +25,12 @@ export async function POST(request) {
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(excelData);
-    
+
     // Set column widths for better readability
     const wscols = [
-      {wch: 15}, // Sku Code
-      {wch: 45}, // Sku Name
-      {wch: 15}  // Full Qty
+      { wch: 15 }, // Sku Code
+      { wch: 45 }, // Sku Name
+      { wch: 15 }  // Full Qty
     ];
     worksheet['!cols'] = wscols;
 
@@ -54,7 +54,7 @@ export async function POST(request) {
     // 3. Send Email
     const mailOptions = {
       from: 'drlinsonmk@gmail.com',
-      to: 'josumonlinson@gmail.com',  // Testing Email
+      to: 'thrissurbr@aryavaidyasala.com',  // Production Branch Email
       subject: 'Velur',
       text: 'Please find attached the latest stock requirements for Velur branch.',
       attachments: [
@@ -69,7 +69,7 @@ export async function POST(request) {
     await transporter.sendMail(mailOptions);
 
     return NextResponse.json({ message: 'Email sent successfully!' }, { status: 200 });
-    
+
   } catch (error) {
     console.error('API Error:', error);
     return NextResponse.json({ message: error.message || 'Internal Server Error' }, { status: 500 });
